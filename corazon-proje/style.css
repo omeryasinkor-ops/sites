@@ -1,0 +1,105 @@
+/* style.css */
+body { margin: 0; font-family: 'Segoe UI', sans-serif; background-color: #f4f6f8; height: 100vh; overflow: hidden; }
+#app { display: flex; height: 100%; }
+
+/* ATOM STİLLERİ */
+.btn { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.2s; width: 100%; }
+.btn-primary { background-color: #e91e63; color: white; }
+.btn-primary:hover { background-color: #c2185b; }
+.btn-danger { background-color: #ff5252; color: white; width: auto; padding: 5px 10px; font-size: 0.8rem; }
+
+.input-field { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+.select-box { width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 5px; background: #fafafa; font-size: 0.9rem; color: #333; cursor: pointer; }
+.badge { background: #e91e63; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.8rem; margin-left: auto; }
+
+/* MOLEKÜL STİLLERİ */
+.product-card { background: white; border-radius: 10px; padding: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: 0.3s; display: flex; flex-direction: column; gap: 10px; }
+.product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(233, 30, 99, 0.15); }
+/* Ürün resmi için garanti bir renk */
+.product-img { width: 100%; height: 180px; background-color: #ffeef2; border-radius: 8px; object-fit: cover; }
+
+.price-tag { display: flex; align-items: center; gap: 10px; margin-top: auto; }
+.price { color: #e91e63; font-weight: bold; font-size: 1.1rem; }
+.old-price { text-decoration: line-through; color: #999; font-size: 0.9rem; }
+
+.cart-item { display: flex; align-items: center; gap: 15px; background: white; padding: 15px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #eee; }
+.cart-img { width: 60px; height: 60px; border-radius: 5px; object-fit: cover; }
+.cart-info { flex: 1; }
+.cart-variant { font-size: 0.85rem; color: #666; margin-top: 3px; }
+.cart-total-box { margin-top: 20px; padding: 20px; background: white; border-radius: 10px; text-align: right; font-size: 1.2rem; border: 2px solid #e91e63; color: #e91e63; font-weight: bold; }
+
+/* ORGANİZMA STİLLERİ */
+.sidebar { width: 260px; background-color: #fff; border-right: 1px solid #ddd; display: flex; flex-direction: column; overflow-y: auto; flex-shrink: 0; z-index: 10; }
+.logo { font-size: 24px; font-weight: bold; color: #e91e63; padding: 20px; border-bottom: 1px solid #eee; text-align: center; }
+.menu-item { padding: 15px 20px; cursor: pointer; display: flex; align-items: center; gap: 10px; color: #555; transition: 0.2s; border-left: 4px solid transparent; }
+.menu-item:hover { background-color: #ffeaf1; color: #e91e63; }
+.menu-item.active { background-color: #fff0f5; color: #e91e63; border-left: 4px solid #e91e63; font-weight: bold; }
+
+.main-content { flex: 1; padding: 40px; overflow-y: auto; transition: background 0.3s; }
+.bg-colorful { background: linear-gradient(135deg, #fff0f3 0%, #e0f7fa 100%); }
+.bg-plain { background-color: #f4f6f8; }
+.grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; padding-bottom: 50px; }
+.form-container { max-width: 400px; margin: 0 auto; background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+/* --- ARAMA ÇUBUĞU STİLLERİ --- */
+.search-container {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px 15px;
+    border: 2px solid #f0f0f0;
+    border-radius: 20px;
+    outline: none;
+    font-size: 0.9rem;
+    transition: 0.3s;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23999' class='bi bi-search' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 10px center;
+    padding-left: 35px; /* İkon için boşluk */
+    box-sizing: border-box; /* Taşmayı engeller */
+}
+
+.search-input:focus {
+    border-color: #e91e63;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(233, 30, 99, 0.1);
+}
+/* ... Eski kodların aynen kalsın, EN ALTINA bunu ekle ... */
+
+/* --- TOAST BİLDİRİM (Modern Popup) --- */
+.toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.toast {
+    background-color: #333;
+    color: #fff;
+    padding: 12px 24px;
+    margin-top: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    animation: slideIn 0.3s ease-out forwards;
+    opacity: 0;
+    transform: translateY(100%);
+}
+
+.toast.success { border-left: 5px solid #4caf50; } /* Yeşil Çizgi */
+.toast.danger { border-left: 5px solid #ff5252; }  /* Kırmızı Çizgi */
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; transform: translateY(-20px); }
+}
